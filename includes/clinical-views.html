@@ -1,5 +1,6 @@
 {% if site.data.clinicalviews %}
 <div class="cv-host">
+{% for m in site.data.clinicalviews %}<a name="{{m[0] | escape}}"> </a>{% endfor %}
 <div class="cv" data-cv="page">
 <nav class="models" role="tablist" aria-label="Clinical model" id="models"></nav>
 <div class="sheet">
