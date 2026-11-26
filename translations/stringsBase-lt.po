@@ -541,6 +541,11 @@ msgstr "Įsipareigojimai"
 msgid "openEHR View"
 msgstr "openEHR peržiūra"
 
+# ClinicalView
+#: ClinicalView
+msgid "Clinical View"
+msgstr "Klinikinis vaizdas"
+
 # QuestionnaireSample
 #: QuestionnaireTree
 msgid "Tree view"

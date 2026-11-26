@@ -80,6 +80,11 @@
       </li>
 {% endif %}
 {% endif %}
+{% if site.data.clinicalviews["{{[id]}}"] %}
+      <li>
+        <a href="#tabs-clinical">{{site.data.stringsBase['{{[lang]}}']['ClinicalView'] | escape_once}}</a>
+      </li>
+{% endif %}
 {% unless excludexml == 'y' %}
 <!--      <li>
         <a href="#tabs-xml">{{site.data.stringsBase['{{[lang]}}']['PseudoXML'] | escape_once}}</a>
@@ -220,6 +225,12 @@
       </div>
     </div>
 {% endif %}
+{% endif %}
+{% if site.data.clinicalviews["{{[id]}}"] %}
+    <a name="tabs-clinical"> </a>
+    <div id="tabs-clinical">
+      {% include fragment-clinical-view.html id='{{[id]}}' %}
+    </div>
 {% endif %}
 {% unless excludexml == 'y' %}
 <!--    <a name="tabs-xml"> </a>

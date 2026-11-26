@@ -533,6 +533,11 @@ msgstr "Obligations"
 msgid "openEHR View"
 msgstr "openEHR-Ansicht"
 
+# ClinicalView
+#: ClinicalView
+msgid "Clinical View"
+msgstr "Klinische Ansicht"
+
 # QuestionnaireTree
 #: QuestionnaireTree
 msgid "Tree view"

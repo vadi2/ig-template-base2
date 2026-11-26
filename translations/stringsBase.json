@@ -111,6 +111,7 @@
     "UMLDiagram": "UML Diagram",
     "Obligations": "Obligations",
     "OpenEHR": "openEHR View",
+    "ClinicalView": "Clinical View",
     "QuestionnaireTree": "Tree view",
     "QuestionnaireSample": "Sample Rendering",
     "QuestionnaireLogic": "Form Logic",

@@ -531,6 +531,11 @@ msgstr "الالتزامات"
 msgid "openEHR View"
 msgstr "طريقة عرض OpenEHR"
 
+# ClinicalView
+#: ClinicalView
+msgid "Clinical View"
+msgstr "عرض سريري"
+
 # QuestionnaireTree
 #: QuestionnaireTree
 msgid "Tree view"

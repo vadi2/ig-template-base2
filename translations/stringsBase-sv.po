@@ -558,6 +558,11 @@ msgstr "Skyldigheter"
 msgid "openEHR View"
 msgstr "openEHR-vy"
 
+# ClinicalView
+#: ClinicalView
+msgid "Clinical View"
+msgstr "Klinisk vy"
+
 # QuestionnaireTree
 #: QuestionnaireTree
 msgid "Tree view"

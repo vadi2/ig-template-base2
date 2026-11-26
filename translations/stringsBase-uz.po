@@ -562,6 +562,11 @@ msgstr "Majburiyatlar"
 msgid "openEHR View"
 msgstr "openEHR ko‘rinishi"
 
+# ClinicalView
+#: ClinicalView
+msgid "Clinical View"
+msgstr "Klinik ko‘rinish"
+
 # QuestionnaireTree
 #: QuestionnaireTree
 msgid "Tree view"
