@@ -1,5 +1,5 @@
 <div class="cv-host">
-<div class="cv" data-cv="profile" data-cv-model="{{include.id | escape}}">
+<div class="cv" data-cv="profile" data-cv-model="{{include.id | escape}}"{% if site.data.pages["clinical-views.html"] %} data-cv-all="clinical-views.html"{% endif %}>
 <nav id="models" hidden></nav>
 <div class="sheet">
   <div class="titlebar" id="titlebar" hidden></div>
