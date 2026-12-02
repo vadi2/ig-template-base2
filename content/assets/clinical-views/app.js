@@ -33,7 +33,7 @@ const I18N = {
     zoomIn: 'Zoom in', zoomOut: 'Zoom out', expandAll: 'Expand all', collapseAll: 'Collapse all', element1: '{0} element', elementN: '{0} elements', fhirDefinition: 'FHIR definition',
     open: 'Open', close: 'Close', mindmapOf: 'Mind map of {0}',
     fill: 'Fill with example data', clear: 'Clear example data', formHint: 'mandatory · [min..max] how many times an element may occur', choose: 'Choose...', chooseFrom: 'Choose - {0}',
-    codes: '{0} codes', per: 'per', to: 'to', from: 'from', unit: 'unit', number: 'Number', select: 'Select {0}', amount: 'amount', numerator: 'numerator', denominator: 'denominator',
+    codes: '{0} codes', per: 'per', to: 'to', from: 'from', unit: 'unit', select: 'Select {0}', anyResource: 'any resource', amount: 'amount', numerator: 'numerator', denominator: 'denominator',
     numeratorUnit: 'numerator unit', denominatorUnit: 'denominator unit',
     steps: 'Steps', refOnly: 'reference only', sentAsLink: 'Sent as a link to the existing {0} record, not copied.', readsFirst: 'Reads first: {0}.', statusAfter: 'Status after this step',
     whatSent: 'What is sent',
@@ -62,7 +62,7 @@ const I18N = {
     zoomIn: 'Zooma in', zoomOut: 'Zooma ut', expandAll: 'Expandera alla', collapseAll: 'Fäll ihop alla', element1: '{0} element', elementN: '{0} element', fhirDefinition: 'FHIR-definition',
     open: 'Öppna', close: 'Stäng', mindmapOf: 'Tankekarta över {0}',
     fill: 'Fyll i med exempeldata', clear: 'Rensa exempeldata', formHint: 'obligatorisk · [min..max] hur många gånger ett element får förekomma', choose: 'Välj...', chooseFrom: 'Välj - {0}',
-    codes: '{0} koder', per: 'per', to: 'till', from: 'från', unit: 'enhet', number: 'Nummer', select: 'Välj {0}', amount: 'mängd', numerator: 'täljare', denominator: 'nämnare',
+    codes: '{0} koder', per: 'per', to: 'till', from: 'från', unit: 'enhet', select: 'Välj {0}', anyResource: 'valfri resurs', amount: 'mängd', numerator: 'täljare', denominator: 'nämnare',
     numeratorUnit: 'täljarens enhet', denominatorUnit: 'nämnarens enhet',
     steps: 'Steg', refOnly: 'endast referens', sentAsLink: 'Skickas som en länk till den befintliga posten ({0}), kopieras inte.', readsFirst: 'Läser först: {0}.', statusAfter: 'Status efter detta steg',
     whatSent: 'Vad som skickas',
@@ -92,7 +92,7 @@ const I18N = {
     zoomIn: 'Увеличить', zoomOut: 'Уменьшить', expandAll: 'Развернуть все', collapseAll: 'Свернуть все', element1: 'Вложенные элементы ({0})', elementN: 'Вложенные элементы ({0})',
     fhirDefinition: 'Определение FHIR', open: 'Открыть', close: 'Закрыть', mindmapOf: 'Ментальная карта: {0}',
     fill: 'Заполнить примером', clear: 'Очистить пример', formHint: 'обязательный · [min..max] сколько раз может встречаться элемент', choose: 'Выберите...', chooseFrom: 'Выберите - {0}',
-    codes: 'кодов: {0}', per: 'на', to: 'по', from: 'с', unit: 'единица', number: 'Номер', select: 'Выберите: {0}', amount: 'количество', numerator: 'числитель', denominator: 'знаменатель',
+    codes: 'кодов: {0}', per: 'на', to: 'по', from: 'с', unit: 'единица', select: 'Выберите: {0}', anyResource: 'любой ресурс', amount: 'количество', numerator: 'числитель', denominator: 'знаменатель',
     numeratorUnit: 'единица числителя', denominatorUnit: 'единица знаменателя',
     steps: 'Шаги', refOnly: 'только ссылка', sentAsLink: 'Передаётся как ссылка на существующую запись ({0}), без копирования.', readsFirst: 'Сначала читает: {0}.', statusAfter: 'Статус после этого шага',
     whatSent: 'Что передаётся',
@@ -122,7 +122,7 @@ const I18N = {
     zoomIn: 'Kattalashtirish', zoomOut: 'Kichiklashtirish', expandAll: 'Hammasini yoyish', collapseAll: 'Hammasini yig‘ish', element1: '{0} ta element', elementN: '{0} ta element',
     fhirDefinition: 'FHIR ta’rifi', open: 'Ochish', close: 'Yopish', mindmapOf: '{0} aqliy xaritasi',
     fill: 'Namuna ma’lumotlar bilan to‘ldirish', clear: 'Namuna ma’lumotlarni tozalash', formHint: 'majburiy · [min..max] element necha marta uchrashi mumkin', choose: 'Tanlang...',
-    chooseFrom: 'Tanlang - {0}', codes: '{0} ta kod', per: 'ga', to: 'gacha', from: 'dan', unit: 'birlik', number: 'Raqam', select: '{0} ni tanlang', amount: 'miqdor', numerator: 'surat',
+    chooseFrom: 'Tanlang - {0}', codes: '{0} ta kod', per: 'ga', to: 'gacha', from: 'dan', unit: 'birlik', select: '{0} ni tanlang', anyResource: 'istalgan resurs', amount: 'miqdor', numerator: 'surat',
     denominator: 'maxraj', numeratorUnit: 'surat birligi', denominatorUnit: 'maxraj birligi',
     steps: 'Bosqichlar', refOnly: 'faqat havola', sentAsLink: 'Mavjud yozuvga ({0}) havola sifatida yuboriladi, nusxalanmaydi.', readsFirst: 'Avval o‘qiydi: {0}.',
     statusAfter: 'Ushbu bosqichdan keyingi holat', whatSent: 'Nima yuboriladi',
@@ -132,11 +132,44 @@ const I18N = {
     'value.Range': 'Oraliq', 'value.Minimum': 'Kamida', 'value.Maximum': 'Ko‘pi bilan', 'value.Rule': 'Qoida', 'value.Fixed': 'Belgilangan', 'value.Unit': 'Birlik'
   }
 };
+// wording the generator writes in English into the data: datatypes ('tt.'), value prefixes and phrases
+const PHRASES = {
+  en: { anyCodeFrom: 'Any code from {0}', sameAs: 'Same structure as {0}', or: 'or', 'value.When': 'When {0}: {1}' },
+  sv: {
+    anyCodeFrom: 'Valfri kod från {0}', sameAs: 'Samma struktur som {0}', or: 'eller', 'value.When': 'När {0}: {1}',
+    'value.Type': 'Typ', 'value.System': 'System', 'value.Code': 'Kod', 'value.Value': 'Värde', 'value.Content type': 'Innehållstyp', 'value.Currency': 'Valuta', 'value.Use': 'Användning',
+    'tt.yes / no': 'ja / nej', 'tt.text': 'text', 'tt.code': 'kod', 'tt.number': 'tal', 'tt.date': 'datum', 'tt.date and time': 'datum och tid', 'tt.time': 'tid', 'tt.period': 'period',
+    'tt.amount': 'mängd', 'tt.age': 'ålder', 'tt.duration': 'varaktighet', 'tt.range': 'intervall', 'tt.ratio': 'kvot', 'tt.reference': 'referens', 'tt.web address': 'webbadress',
+    'tt.identifier': 'identifierare', 'tt.attachment': 'bilaga', 'tt.note': 'anteckning', 'tt.schedule': 'schema', 'tt.signature': 'signatur', 'tt.name': 'namn', 'tt.address': 'adress',
+    'tt.contact details': 'kontaktuppgifter', 'tt.money': 'belopp', 'tt.measurement series': 'mätserie', 'tt.dosage': 'dosering', 'tt.any type': 'valfri typ'
+  },
+  ru: {
+    anyCodeFrom: 'Любой код из {0}', sameAs: 'Та же структура, что и {0}', or: 'или', 'value.When': 'Когда {0}: {1}',
+    'value.Type': 'Тип', 'value.System': 'Система', 'value.Code': 'Код', 'value.Value': 'Значение', 'value.Content type': 'Тип содержимого', 'value.Currency': 'Валюта', 'value.Use': 'Использование',
+    'tt.yes / no': 'да / нет', 'tt.text': 'текст', 'tt.code': 'код', 'tt.number': 'число', 'tt.date': 'дата', 'tt.date and time': 'дата и время', 'tt.time': 'время', 'tt.period': 'период',
+    'tt.amount': 'количество', 'tt.age': 'возраст', 'tt.duration': 'длительность', 'tt.range': 'диапазон', 'tt.ratio': 'отношение', 'tt.reference': 'ссылка', 'tt.web address': 'веб-адрес',
+    'tt.identifier': 'идентификатор', 'tt.attachment': 'вложение', 'tt.note': 'примечание', 'tt.schedule': 'расписание', 'tt.signature': 'подпись', 'tt.name': 'имя', 'tt.address': 'адрес',
+    'tt.contact details': 'контактные данные', 'tt.money': 'денежная сумма', 'tt.measurement series': 'серия измерений', 'tt.dosage': 'дозировка', 'tt.any type': 'любой тип'
+  },
+  uz: {
+    anyCodeFrom: '{0} dan istalgan kod', sameAs: '{0} bilan bir xil tuzilma', or: 'yoki', 'value.When': '{0} bo‘lsa: {1}',
+    'value.Type': 'Turi', 'value.System': 'Tizim', 'value.Code': 'Kod', 'value.Value': 'Qiymat', 'value.Content type': 'Kontent turi', 'value.Currency': 'Valyuta', 'value.Use': 'Foydalanish',
+    'tt.yes / no': 'ha / yo‘q', 'tt.text': 'matn', 'tt.code': 'kod', 'tt.number': 'raqam', 'tt.date': 'sana', 'tt.date and time': 'sana va vaqt', 'tt.time': 'vaqt', 'tt.period': 'davr',
+    'tt.amount': 'miqdor', 'tt.age': 'yosh', 'tt.duration': 'davomiylik', 'tt.range': 'oraliq', 'tt.ratio': 'nisbat', 'tt.reference': 'havola', 'tt.web address': 'veb-manzil',
+    'tt.identifier': 'identifikator', 'tt.attachment': 'ilova', 'tt.note': 'izoh', 'tt.schedule': 'jadval', 'tt.signature': 'imzo', 'tt.name': 'ism', 'tt.address': 'manzil',
+    'tt.contact details': 'aloqa ma’lumotlari', 'tt.money': 'pul miqdori', 'tt.measurement series': 'o‘lchovlar seriyasi', 'tt.dosage': 'dozalash', 'tt.any type': 'istalgan tur'
+  }
+};
+Object.entries(PHRASES).forEach(([l, x]) => { I18N[l] = Object.assign({}, x, I18N[l]); });
 const LANG = String(DATA.meta.lang || document.documentElement.lang || 'en');
 const STR = Object.assign({}, I18N.en, ...[LANG.split('-')[0], LANG].map(l => Object.assign({}, I18N[l], (DATA.meta.strings || {})[l])));
 const t = (k, ...a) => (STR[k] ?? k).replace(/\{(\d)\}/g, (_, i) => a[i] ?? '');
 // generated values start with an English word the app also reads, so they are translated only for display
-const val = x => String(x).replace(/^(Range|Minimum|Maximum|Rule|Fixed|Unit): /, (_, w) => t('value.' + w) + ': ');
+const val = x => String(x).replace(/^(Range|Minimum|Maximum|Rule|Fixed|Unit|Type|System|Code|Value|Content type|Currency|Use): /, (_, w) => (STR['value.' + w] ?? w) + ': ')
+  .replace(/^Any code from (.*)$/, (_, a) => t('anyCodeFrom', a)).replace(/^When (.+?): (.*)$/, (_, a, b) => t('value.When', a, b));
+const typeText = x => /^Same structure as /.test(x) ? t('sameAs', x.slice(18)) : x.split(' or ').map(w => STR['tt.' + w] ?? w).join(` ${t('or')} `);
+const refTarget = n => n.target === 'Any resource' ? t('anyResource').replace(/^./, c => c.toUpperCase()) : n.target;
+const vsCount = v => v.total && !(typeof v.total === 'number' && v.total <= 12) ? ` (${esc(t('codes', v.total))})` : '';
 const TYPES = Object.fromEntries(Object.entries({'text': 'T', 'coded': '≡', 'quantity': 'Q', 'count': '#', 'decimal': '#', 'ratio': '½', 'date': 'D', 'datetime': 'DT', 'time': '⏲', 'period': '↔', 'id': 'ID', 'bool': '✓', 'link': '→', 'group': '▤'}).map(([k, v]) => [k, [v, t('type.' + k)]]));
 
 // ---------- helpers ----------
@@ -151,12 +184,14 @@ const dateInput = (id, v, label, time) => {
 const bindingLead = v => {
   const lead = t(STRENGTH.includes(v.strength) || ADDITIONAL.includes(v.strength) ? 'bind.' + v.strength : 'bind.also');
   const low = lead.charAt(0).toLowerCase() + lead.slice(1);
-  return v.when ? t('bind.when', v.when, low) : v.on ? `${v.on} ${low}` : lead;
+  return v.when ? t('bind.when', v.when, low) : v.on ? `${STR['value.' + v.on] ?? v.on} ${low}` : lead;
 };
 const ADDITIONAL = ['maximum', 'minimum', 'current', 'ui', 'starter', 'component'];
 const vsLink = v => v.page ? `<a href="${href(IG + v.page)}"${TGT}>${esc(v.title)}</a>` : v.href ? `<a href="${href(v.href)}" target="_blank" rel="noopener">${esc(v.title)}</a>` : esc(v.title);
 const STRENGTH = ['required', 'extensible', 'preferred', 'example'];
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
+// unbroken runs such as base64 data or tokens mean nothing to a reader past their start
+const clip = s => String(s).replace(/\S{120,}/g, w => w.slice(0, 80) + '…');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // links come from the guide and its dependency packages: only web, mail and relative ones are followed
 const href = u => { u = String(u ?? ''); return esc(/^[a-z][a-z0-9+.-]*:/i.test(u.replace(/[\x00-\x20]/g, '')) && !/^(https?|mailto):/i.test(u.trim()) ? '#' : u); };
@@ -172,7 +207,7 @@ function tags(n, withRef = true) {
   let h = o.mand ? `<span class="chip mand">${t('mandatory')}</span>` : `<span class="chip opt">${t('optional')}</span>`;
   if (o.rep) h += `<span class="chip rep">${t('repeats')}</span>`;
   if (n.ms) h += `<span class="chip ms" title="${esc(t('mustSupportTitle'))}">${t('mustSupport')}</span>`;
-  if (withRef && n.type === 'link') h += `<span class="chip ref">${esc(n.target)}</span>`;
+  if (withRef && n.type === 'link') h += `<span class="chip ref">${esc(refTarget(n))}</span>`;
   return h;
 }
 function walk(n, fn, depth = 0, parent = null) { fn(n, depth, parent); (n.children || []).forEach(c => walk(c, fn, depth + 1, n)); }
@@ -283,9 +318,9 @@ function renderOverview(pane, m) {
 function consHtml(n) {
   let h = '';
   if (n.values && n.values.length) h += `<ul>${n.values.map(v => `<li>${esc(val(v))}</li>`).join('')}</ul>`;
-  if (n.target) h += `<div>${t('refersTo')}: ${esc(n.target)}</div>`;
-  if (n.vs) [n.vs, ...(n.vs.also || [])].forEach(v => { h += `<div>${esc(bindingLead(v))}: ${vsLink(v)}${v.note ? ` (${esc(v.note)})` : ''}</div>`; });
-  if (n.ex) h += `<div class="ex">${t('example')}: <b>${esc(n.ex)}</b></div>`;
+  if (n.target) h += `<div>${t('refersTo')}: ${esc(refTarget(n))}</div>`;
+  if (n.vs) [n.vs, ...(n.vs.also || [])].forEach(v => { h += `<div>${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}${v.note ? ` (${esc(v.note)})` : ''}</div>`; });
+  if (n.ex) h += `<div class="ex">${t('example')}: <b>${esc(clip(n.ex))}</b></div>`;
   return h;
 }
 function renderData(pane, m) {
@@ -297,12 +332,12 @@ function renderData(pane, m) {
     if (n.type === 'group' || (n.type === 'link' && n.children)) {
       rows += `<tr class="grp d${d > 1 ? 1 : 0}"><td colspan="3" style="padding-left:${12 + (d - 1) * 22}px">
         <div class="el"><div class="nm">${icon(n.type)}<span class="gname">${esc(n.label)}</span> <span style="font-weight:400">${tags(n)}</span></div>
-        ${n.desc ? `<div class="typ" style="font-size:13px">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="typ" style="font-size:13px">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<div class="typ" style="font-size:13px">${esc(bindingLead(v))}: ${vsLink(v)}</div>`).join('') : ''}${path}</div></td></tr>`;
+        ${n.desc ? `<div class="typ" style="font-size:13px">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="typ" style="font-size:13px">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<div class="typ" style="font-size:13px">${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}</div>`).join('') : ''}${n.target && n.type === 'group' ? `<div class="typ" style="font-size:13px">${t('refersTo')}: ${esc(refTarget(n))}</div>` : ''}${path}</div></td></tr>`;
       return;
     }
     rows += `<tr><td style="padding-left:${12 + (d - 1) * 22}px"><div class="el">
         <div class="nm">${icon(n.type)}${esc(n.label)}</div>
-        <div class="typ">${esc(TYPES[n.type][1])}${n.typeText ? ` (${esc(n.typeText)})` : ''}</div>
+        <div class="typ">${esc(TYPES[n.type][1])}${n.typeText ? ` (${esc(typeText(n.typeText))})` : ''}</div>
         <div class="tags">${tags(n)}</div>${path}</div></td>
       <td><div class="desc">${esc(n.desc || '')}</div></td>
       <td><div class="cons">${consHtml(n)}</div></td></tr>`;
@@ -355,8 +390,18 @@ function renderMindmap(pane, m) {
   ['dragstart', 'selectstart'].forEach(t => box.addEventListener(t, e => { if (drag) e.preventDefault(); }));
   box.addEventListener('click', e => { if (dragged) { dragged = false; e.stopPropagation(); } }, true);
   mmZoom = mmZoomBy[zk] ?? 1;
-  const size = draw();
-  if (mmZoomBy[zk] === undefined) zoomTo(Math.min(1, (box.clientWidth - 4) / size.W, (box.clientHeight - 4) / size.Ht));
+  let size = draw();
+  if (mmZoomBy[zk] === undefined && box.clientWidth) {
+    const fit = s => Math.min(1, (box.clientWidth - 4) / s.W, (box.clientHeight - 4) / s.Ht), READABLE = .7;
+    // a map too big to read when fitted opens folded from its deepest level up, and scrolls if that is not enough
+    let deep = 0;
+    walk(tree(m), (n, d) => { if (n.children) deep = Math.max(deep, d); });
+    for (let d = deep; d > 0 && fit(size) < READABLE; d--) {
+      walk(tree(m), (n, k) => { if (k >= d && n.children) mmCollapsed[n.uid] = true; });
+      size = draw();
+    }
+    zoomTo(Math.max(fit(size), READABLE));
+  }
   requestAnimationFrame(() => { box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2; box.scrollTop = (box.scrollHeight - box.clientHeight) / 2; });
   if (mmSel) showDetail(pane.querySelector('#mm-detail'), findNode(m, mmSel));
 }
@@ -472,10 +517,10 @@ function showDetail(el, n) {
   el.innerHTML = `<div class="hd">${icon(n.type)} ${esc(n.label)} ${tags(n)}</div>
     ${n.desc ? `<p>${esc(n.desc)}</p>` : ''}
     ${n.values ? `<p class="muted">${t('allowedValues')}: ${n.values.map(x => esc(val(x))).join(' · ')}</p>` : ''}
-    ${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<p class="muted">${esc(bindingLead(v))}: ${vsLink(v)}${v.note ? ` (${esc(v.note)})` : ''}</p>`).join('') : ''}
-    ${n.target ? `<p class="muted">${t('refersTo')}: ${esc(n.target)}</p>` : ''}
+    ${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<p class="muted">${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}${v.note ? ` (${esc(v.note)})` : ''}</p>`).join('') : ''}
+    ${n.target ? `<p class="muted">${t('refersTo')}: ${esc(refTarget(n))}</p>` : ''}
     ${n.def ? `<p class="muted">${t('fhirDefinition')}: ${esc(n.def)}</p>` : ''}
-    ${n.ex ? `<p class="muted">${t('example')}: <b style="color:var(--ink);font-weight:500">${esc(n.ex)}</b></p>` : ''}
+    ${n.ex ? `<p class="muted">${t('example')}: <b style="color:var(--ink);font-weight:500">${esc(clip(n.ex))}</b></p>` : ''}
     ${kids}
     ${n.system ? `<p class="muted" style="font-family:var(--mono);font-size:12px">${t('system')}: ${esc(n.system)}</p>` : ''}
     ${n.path ? `<p class="muted" style="font-family:var(--mono);font-size:12px">${esc(n.path)}</p>` : ''}`;
@@ -500,8 +545,8 @@ function control(n, v, id) {
     case 'quantity': { const [a, ...b] = v.split(' '); return `<input id="${id}" type="text" class="num" inputmode="decimal" value="${esc(a || '')}" aria-label="${esc(n.label)} ${esc(t('amount'))}"><input id="${id}-u" type="text" class="unit" placeholder="${esc(t('unit'))}" value="${esc(b.join(' '))}" aria-label="${esc(n.label)} ${esc(t('unit'))}">`; }
     case 'ratio': { const cut = v.lastIndexOf(' / '), halves = cut >= 0 ? [v.slice(0, cut), v.slice(cut + 3)] : [v.split('/')[0], v.split('/').slice(1).join('/')], side = h => (h || '').trim().match(/^(\S+)(?:\s+(.+))?$/) || []; const [a, b] = halves.map(side); return `<input id="${id}" class="num" value="${esc(a[1] || '')}" aria-label="${esc(n.label)} ${esc(t('numerator'))}"><input id="${id}-a" class="unit" placeholder="${esc(t('unit'))}" value="${esc(a[2] || '')}" aria-label="${esc(n.label)} ${esc(t('numeratorUnit'))}"><span class="sep">${esc(t('per'))}</span><input id="${id}-b" class="num" value="${esc(b[1] || '')}" aria-label="${esc(n.label)} ${esc(t('denominator'))}"><input id="${id}-c" class="unit" placeholder="${esc(t('unit'))}" value="${esc(b[2] || '')}" aria-label="${esc(n.label)} ${esc(t('denominatorUnit'))}">`; }
     case 'period': { const p = v.split(', ')[0], [from, to] = /^until /.test(p) ? ['', p.slice(6)] : /^since /.test(p) ? [p.slice(6), ''] : [p.split(' to ')[0], p.split(' to ')[1] || '']; const time = ![from, to].some(x => /^\d{4}-\d\d-\d\d$/.test(x)); return `${dateInput(id, from, n.label + ' ' + t('from'), time)}<span class="sep">${esc(t('to'))}</span>${dateInput(id + '-b', to, n.label + ' ' + t('to'), time)}`; }
-    case 'link': return `<span class="refbox" id="${id}">${icon('link')} ${esc(v || t('select', n.target))}</span>`;
-    default: return `<input id="${id}" type="text" value="${esc(v)}" placeholder="${n.type === 'id' ? esc(t('number')) : ''}">`;
+    case 'link': return `<span class="refbox" id="${id}">${icon('link')} ${esc(v || t('select', n.target === 'Any resource' ? t('anyResource') : n.target))}</span>`;
+    default: return `<input id="${id}" type="text" value="${esc(v)}">`;
   }
 }
 function formNode(n, d) {
@@ -509,7 +554,7 @@ function formNode(n, d) {
     const closed = formClosed[n.uid] ?? (d > 1 && !!n.collapsed);
     const lk = n.type === 'link';
     return `<div class="fs ${lk ? 'link' : ''} d${d > 1 ? 1 : 0} ${closed ? 'closed' : ''}" data-fs="${esc(n.uid)}">
-      <button class="fh" aria-expanded="${!closed}"><span class="tw">▾</span>${icon(n.type)} ${esc(n.label)} ${n.card ? `<span class="car">[${esc(n.card)}]</span>` : ''}${lk ? `<span class="chip ref">${esc(n.target)}</span>` : ''}</button>
+      <button class="fh" aria-expanded="${!closed}"><span class="tw">▾</span>${icon(n.type)} ${esc(n.label)} ${n.card ? `<span class="car">[${esc(n.card)}]</span>` : ''}${lk ? `<span class="chip ref">${esc(refTarget(n))}</span>` : ''}</button>
       <div class="fb">${n.desc ? `<div class="note">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="note">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.children.map(c => formNode(c, d + 1)).join('')}</div></div>`;
   }
   const o = occ(n.card);
@@ -524,14 +569,16 @@ function formNode(n, d) {
     const h = control(n, v, cid);
     return i ? h.replace(new RegExp(`id="${cid}"(?![^>]*aria-label)`), `id="${cid}" aria-label="${esc(n.label)} ${i + 1}"`) : h;
   };
-  return `<div class="fr"><label class="fl" for="f-${esc(n.uid)}">${icon(n.type)} ${esc(n.label)}${o.mand ? ` <span class="req" title="${esc(t('mandatory'))}">*</span>` : ''} <span class="car">[${esc(n.card)}]</span></label><div class="fc">${vals.map((v, i) => `<div class="fv">${ctl(v, i)}</div>`).join('')}${notes.map(x => `<div class="note">${esc(val(x))}</div>`).join('')}</div></div>`;
+  return `<div class="fr"><label class="fl" for="f-${esc(n.uid)}">${icon(n.type)}<span>${esc(n.label)}${o.mand ? `&nbsp;<span class="req" title="${esc(t('mandatory'))}">*</span>` : ''} <span class="car">[${esc(n.card)}]</span></span></label><div class="fc">${vals.map((v, i) => `<div class="fv">${ctl(v, i)}</div>`).join('')}${notes.map(x => `<div class="note">${esc(val(x))}</div>`).join('')}</div></div>`;
 }
 function renderForm(pane, m) {
+  let hasEx = false;
+  walk(tree(m), n => { if (n.ex || n.exs?.length || n.fx?.length) hasEx = true; });
   pane.innerHTML = `<div class="toolbar">
-      <button class="tbtn" id="opt-ex">${t(state.example ? 'clear' : 'fill')}</button>
+      ${hasEx ? `<button class="tbtn" id="opt-ex">${t(state.example ? 'clear' : 'fill')}</button>` : ''}
       <span class="sp"></span><span><span class="req" style="color:var(--mand);font-weight:700">*</span> ${t('formHint')}</span></div>
     <div class="form">${tree(m).children.map(c => formNode(c, 1)).join('')}</div>`;
-  pane.querySelector('#opt-ex').onclick = () => { state.example = !state.example; renderForm(pane, m); };
+  if (hasEx) pane.querySelector('#opt-ex').onclick = () => { state.example = !state.example; renderForm(pane, m); };
   pane.querySelector('.form').addEventListener('click', e => {
     const h = e.target.closest('.fh'); if (!h) return;
     const fs = h.parentElement; const closed = fs.classList.toggle('closed');

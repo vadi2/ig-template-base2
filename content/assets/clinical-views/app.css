@@ -108,7 +108,7 @@
 .cv .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); }
 .cv table.data { width: 100%; border-collapse: collapse; min-width: 760px; }
 .cv table.data th { text-align: left; font: 600 12px var(--font-cond); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--bar); padding: 8px 12px; border-bottom: 1px solid var(--line); }
-.cv table.data td { padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); }
+.cv table.data td { padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .cv table.data tr.grp td { background: var(--bar); color: var(--bar-ink); padding: 8px 12px; }
 .cv table.data tr.grp .gname { font-weight: 700; font-size: 14px; }
 .cv table.data tr.grp.d1 td { background: color-mix(in srgb, var(--bar) 55%, var(--panel)); }
@@ -142,7 +142,7 @@
 .cv .mm-tog circle { fill: var(--panel); stroke: var(--edge); }
 .cv .mm-tog text { fill: var(--muted); font: 600 12px var(--font); }
 .cv .mm-edge { fill: none; stroke: var(--edge); stroke-width: 1.4; }
-.cv .mm-detail { margin-top: 12px; border: 1px solid var(--line); padding: 12px 14px; min-height: 64px; display: grid; gap: 6px; }
+.cv .mm-detail { margin-top: 12px; border: 1px solid var(--line); padding: 12px 14px; min-height: 64px; display: grid; gap: 6px; overflow-wrap: anywhere; }
 .cv .mm-detail[hidden] { display: none; }
 .cv .mm-detail .hd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 600; }
 .cv .mm-detail p { margin: 0; max-width: 80ch; }
@@ -168,7 +168,6 @@
 .cv .fc input[type=text] { width: 260px; }
 .cv .fc input.num { width: 90px; }
 .cv .fc input.unit { width: 110px; }
-.cv .fc select { max-width: 300px; }
 .cv .fc .sep { color: var(--muted); font-size: 12px; }
 .cv .fc .fv { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; width: 100%; min-width: 0; }
 .cv .fc .refbox { overflow-wrap: anywhere; border: 1px dashed var(--link); color: var(--link); background: var(--link-soft); padding: 3px 8px; border-radius: 3px; font-size: 13px; }
