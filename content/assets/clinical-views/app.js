@@ -641,8 +641,10 @@ const SCOPED = ['data', 'mindmap', 'form'];
 
 const VIEWS = Object.fromEntries(MODELS.map(m => [m.id, [...(MODE === 'profile' ? [] : ['overview']), 'data', 'mindmap', 'form', ...(m.steps ? ['exchange'] : [])]]));
 
+// a profile page's own tabs own its hash, so a view there is linked as #clinical-view-<view>
+const viewHash = (m, v) => '#' + (MODE === 'profile' ? 'clinical-view-' + v : encodeURIComponent(m.id) + '-' + v);
 function readHash() {
-  if (MODE === 'profile') return;
+  if (MODE === 'profile') { const v = (location.hash.match(/^#clinical-view-(\w+)$/) || [])[1]; if (v && VIEWS[state.model].includes(v)) state.view = v; return; }
   let h = location.hash.slice(1);
   try { if (MODELS.some(x => x.id === decodeURIComponent(h))) h += '-overview'; } catch (e) { return; }
   const i = h.lastIndexOf('-');
@@ -671,7 +673,7 @@ function render() {
      <span class="meta">${kind} · ${esc(m.resource)}</span>
      <span class="status">${esc(cap(STR['status.' + m.status] ?? m.status))}${m.experimental ? ' · ' + esc(t('experimental')) : ''}</span>`;
   document.getElementById('views').innerHTML = VIEWS[m.id].map(v =>
-    `<button role="tab" aria-selected="${v === state.view}" data-view="${v}">${esc(t('view.' + v))}</button>`).join('') +
+    `<a role="tab" href="${viewHash(m, v)}"${MODE === 'profile' ? ` id="${viewHash(m, v).slice(1)}"` : ''} aria-selected="${v === state.view}" data-view="${v}">${esc(t('view.' + v))}</a>`).join('') +
     (m.all && SCOPED.includes(state.view) ? `<span class="scope" role="group" aria-label="${esc(t('elementsShown'))}">
       <button data-scope="key" aria-pressed="${!state.all}" title="${esc(t('keyTitle'))}">${esc(t('keyElements'))}</button>
       <button data-scope="all" aria-pressed="${state.all}" title="${esc(t('allTitle'))}">${esc(t('allElements'))}</button></span>` : '') +
@@ -692,10 +694,11 @@ document.getElementById('models').addEventListener('change', e => {
 document.getElementById('views').addEventListener('click', e => {
   const s = e.target.closest('button[data-scope]');
   if (s) { state.all = s.dataset.scope === 'all'; save(); render(); return; }
-  const b = e.target.closest('button[data-view]'); if (!b) return;
-  state.view = b.dataset.view; render();
+  const b = e.target.closest('a[data-view]'); if (!b || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault(); state.view = b.dataset.view; render();
 });
-if (MODE !== 'profile') window.addEventListener('hashchange', () => { readHash(); render(); });
+document.getElementById('views').addEventListener('keydown', e => { if (e.key === ' ' && e.target.matches('a[data-view]')) { e.preventDefault(); e.target.click(); } });
+window.addEventListener('hashchange', () => { const v = state.view, m = state.model; readHash(); if (MODE !== 'profile' || v !== state.view || m !== state.model) render(); });
 
 // ---------- overview ----------
 function renderOverview(pane, m) {
@@ -1067,7 +1070,7 @@ if (MODE === 'profile' && !ROOT.closest('#tabs-clinical')) {
     $(tabs).tabs('refresh');
     let saved = null;
     try { saved = sessionStorage.getItem('fhir-resource-tab-index'); } catch (e) {}
-    const idx = list.children.length - 1, linked = location.hash === '#tabs-clinical' || location.hash === '#clinical-view';
+    const idx = list.children.length - 1, linked = /^#(tabs-clinical|clinical-view(-\w+)?)$/.test(location.hash);
     if (saved === String(idx) || linked) $(tabs).tabs('option', 'active', idx);
     if (linked) tabs.scrollIntoView();
   };

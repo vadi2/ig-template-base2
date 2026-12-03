@@ -54,8 +54,8 @@
 .cv .titlebar .meta { color: var(--muted); font-size: 13px; }
 .cv .status { font-family: var(--font-cond); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; background: var(--ms-soft); color: var(--ms); padding: 2px 8px; border-radius: 3px; margin-left: auto; }
 .cv .views { display: flex; flex-wrap: wrap; gap: 2px; padding: 8px 12px 0; background: var(--bar); border-bottom: 1px solid var(--line); }
-.cv .views button { border: 1px solid transparent; border-bottom: none; background: transparent; padding: 6px 14px; border-radius: 4px 4px 0 0; cursor: pointer; color: var(--bar-ink); white-space: nowrap; }
-.cv .views button[aria-selected="true"] { background: var(--panel); border-color: var(--line); font-weight: 600; margin-bottom: -1px; }
+.cv .views [role="tab"], .cv .views [role="tab"]:visited, .cv .views [role="tab"]:hover { border: 1px solid transparent; border-bottom: none; background: transparent; padding: 6px 14px; border-radius: 4px 4px 0 0; cursor: pointer; color: var(--bar-ink); white-space: nowrap; text-decoration: none; }
+.cv .views [role="tab"][aria-selected="true"] { background: var(--panel); border-color: var(--line); font-weight: 600; margin-bottom: -1px; }
 .cv .views .all { margin-left: auto; align-self: center; padding: 0 4px 6px; font-size: 13px; }
 .cv .views .scope { margin-left: auto; align-self: center; display: inline-flex; padding-bottom: 6px; }
 .cv .views .scope + .all { margin-left: 12px; }
