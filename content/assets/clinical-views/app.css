@@ -71,7 +71,7 @@
 .cv .ti.date, .cv .ti.datetime, .cv .ti.time, .cv .ti.period { color: var(--t-date); }
 .cv .ti.id { color: var(--t-id); }
 .cv .ti.bool { color: var(--t-bool); }
-.cv .ti.link { color: var(--link); border-style: dashed; }
+.cv .ti-ref { width: 16px; height: 16px; margin: 0 2px; flex: none; vertical-align: -3px; }
 .cv .ti.group { color: var(--bar-ink); background: var(--bar); border-color: var(--line); }
 .cv .chip { display: inline-block; font: 500 11px/1.6 var(--font-cond); letter-spacing: .03em; padding: 0 6px; border-radius: 3px; white-space: nowrap; }
 .cv .chip.mand { background: var(--mand-soft); color: var(--mand); }
