@@ -105,6 +105,7 @@
 .cv .toolbar .sp { flex: 1; }
 .cv .tbtn { border: 1px solid var(--line); background: var(--panel); padding: 4px 10px; border-radius: 3px; cursor: pointer; font-size: 13px; }
 .cv .tbtn:hover { background: var(--bar); }
+.cv .tbtn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; background: var(--panel); }
 .cv .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); }
 .cv table.data { width: 100%; border-collapse: collapse; min-width: 760px; }
 .cv table.data th { text-align: left; font: 600 12px var(--font-cond); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--bar); padding: 8px 12px; border-bottom: 1px solid var(--line); }
